@@ -40,7 +40,16 @@ assert!(url_signer.validate(&signed_url));
 
 This will output a URL that looks like `https://myapp.com?expires=xxxx&signature=xxxx`. A URL is still valid at its exact expiration second.
 
-Use `Expiration::Timestamp(unix_seconds)` for an absolute expiration date, `sign_with_key` / `validate_with_key` for a per-call key, and `with_parameter_names` to customize the query names. Custom algorithms implement `SignatureAlgorithm`. The legacy `Md5UrlSigner` is available for existing PHP links; use `Sha256UrlSigner` for new links.
+The [usage guide](https://spatie.be/docs/url-signer-rust/v1/usage) covers:
+
+- [Relative lifetimes and absolute expiration dates](https://spatie.be/docs/url-signer-rust/v1/usage#generating-urls).
+- [Validation and tamper detection](https://spatie.be/docs/url-signer-rust/v1/usage#validating-urls).
+- [Custom keys and validated parameter names](https://spatie.be/docs/url-signer-rust/v1/usage#custom-keys-and-parameter-names).
+- [Custom signature algorithms](https://spatie.be/docs/url-signer-rust/v1/usage#writing-custom-signers).
+- [URL normalization and shared links](https://spatie.be/docs/url-signer-rust/v1/usage#url-normalization-and-shared-links).
+- [Testing with a fixed clock](https://spatie.be/docs/url-signer-rust/v1/usage#testing-the-expiry-boundary).
+
+The legacy `Md5UrlSigner` is available for existing links; use `Sha256UrlSigner` for new links.
 
 See the [documentation](https://spatie.be/docs/url-signer-rust/v1/introduction) and [usage guide](https://spatie.be/docs/url-signer-rust/v1/usage), including PHP query and fragment behavior. The signer authenticates a URL's contents; it does not encrypt them or prevent reuse before expiry.
 

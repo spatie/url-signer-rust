@@ -118,7 +118,11 @@ fn differential_against_php() {
     ];
     for md5 in [false, true] {
         for (index, query) in queries.iter().enumerate() {
-            for names in [("expires", "signature"), ("until", "hash"), ("0", "1")] {
+            for names in [
+                ("expires", "signature"),
+                ("until", "hash"),
+                ("échéance", "hash+value"),
+            ] {
                 cases.push(make_case(
                     format!("HTTPS://MyApp.com:443/a/../b{query}"),
                     md5,
@@ -249,6 +253,8 @@ fn make_case(url: String, md5: bool, names: (&str, &str), index: usize) -> Case 
             )
             .unwrap()
     };
+    let expires_name: String = url::form_urlencoded::byte_serialize(names.0.as_bytes()).collect();
+    let signature_name: String = url::form_urlencoded::byte_serialize(names.1.as_bytes()).collect();
     for bad in [
         "",
         "abc",
@@ -260,13 +266,13 @@ fn make_case(url: String, md5: bool, names: (&str, &str), index: usize) -> Case 
         "-1",
     ] {
         case.checks
-            .push(format!("{}&{}={bad}", case.rust_signed, names.0));
+            .push(format!("{}&{expires_name}={bad}", case.rust_signed));
     }
     for suffix in [
-        format!("{}[]=4000000000", names.0),
-        format!("{}[a][b]=4000000000", names.0),
-        format!("{}[]=bad", names.1),
-        format!("{}=bad", names.1),
+        format!("{expires_name}[]=4000000000"),
+        format!("{expires_name}[a][b]=4000000000"),
+        format!("{signature_name}[]=bad"),
+        format!("{signature_name}=bad"),
         "tampered=true".into(),
     ] {
         case.checks.push(format!("{}&{suffix}", case.rust_signed));
@@ -277,8 +283,8 @@ fn make_case(url: String, md5: bool, names: (&str, &str), index: usize) -> Case 
     );
     case.checks.extend([
         "https://myapp.com".into(),
-        format!("https://myapp.com?{}=4000000000", names.0),
-        format!("https://myapp.com?{}=bad", names.1),
+        format!("https://myapp.com?{expires_name}=4000000000"),
+        format!("https://myapp.com?{signature_name}=bad"),
     ]);
     for expiration in [
         "+4000000000",
@@ -296,8 +302,7 @@ fn make_case(url: String, md5: bool, names: (&str, &str), index: usize) -> Case 
         };
         let encoded: String = url::form_urlencoded::byte_serialize(expiration.as_bytes()).collect();
         case.checks.push(format!(
-            "https://myapp.com?{}={encoded}&{}={signature}",
-            names.0, names.1
+            "https://myapp.com?{expires_name}={encoded}&{signature_name}={signature}"
         ));
     }
     case

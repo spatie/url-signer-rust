@@ -3,7 +3,14 @@ title: Usage
 weight: 4
 ---
 
-A signer-object can sign URLs and validate signed URLs. A secret key is used to generate signatures.
+- [Generate signed URLs](#generating-urls).
+- [Validate signatures and expiration](#validating-urls).
+- [Customize keys and parameter names](#custom-keys-and-parameter-names).
+- [Write a custom signer](#writing-custom-signers).
+- [Share links across applications](#url-normalization-and-shared-links).
+- [Test the expiry boundary](#testing-the-expiry-boundary).
+
+A signer uses a secret key to sign URLs and validate their signatures.
 
 ```rust
 # fn main() -> Result<(), spatie_url_signer::Error> {
