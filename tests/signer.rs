@@ -55,9 +55,40 @@ fn custom_algorithms_share_normalization_expiration_and_validation() {
     let signer = UrlSigner::with_algorithm("secret", Custom)
         .unwrap()
         .with_parameter_names("until", "hash")
+        .unwrap()
         .with_clock(|| 100);
     let signed = signer.sign("https://myapp.com?foo=a%20b", 30).unwrap();
     assert!(signed.starts_with("https://myapp.com?foo=a+b&until=130&hash="));
     assert!(signer.validate(&signed));
     assert!(!signer.validate(&signed.replace("a+b", "a+c")));
+}
+
+#[test]
+fn rejects_parameter_names_that_make_generated_links_unverifiable() {
+    for (expires, signature) in [
+        ("same", "same"),
+        ("", "signature"),
+        ("expires", ""),
+        ("until.when", "signature"),
+        ("expires", "sign ature"),
+        ("until[date]", "signature"),
+        ("expires", "signature\0"),
+        ("0", "signature"),
+        ("expires", "-1"),
+    ] {
+        assert!(matches!(
+            Sha256UrlSigner::new("secret")
+                .unwrap()
+                .with_parameter_names(expires, signature),
+            Err(Error::InvalidParameterNames)
+        ));
+    }
+    let signer = Sha256UrlSigner::new("secret")
+        .unwrap()
+        .with_parameter_names("échéance", "hash+value")
+        .unwrap()
+        .with_clock(|| 100);
+    let signed = signer.sign("https://myapp.com?x=one", 30).unwrap();
+    assert!(signed.contains("%C3%A9ch%C3%A9ance=130&hash%2Bvalue="));
+    assert!(signer.validate(&signed));
 }

@@ -81,7 +81,7 @@ You can override the default key for an individual URL. Both sides must use the 
 # use spatie_url_signer::Sha256UrlSigner;
 # fn main() -> Result<(), spatie_url_signer::Error> {
 let url_signer = Sha256UrlSigner::new("mysecretkey")?
-    .with_parameter_names("until", "hash");
+    .with_parameter_names("until", "hash")?;
 
 let signed_url = url_signer.sign_with_key("https://myapp.com", 30, "custom-key")?;
 assert!(url_signer.validate_with_key(&signed_url, "custom-key"));
@@ -90,7 +90,7 @@ assert!(!url_signer.validate_with_key(&signed_url, "wrong-custom-key"));
 # }
 ```
 
-Choose distinct plain names without spaces, dots or brackets. Other names may be transformed by the query parser and produce unverifiable links. Always use a nonempty, cryptographically random key, including for per-call overrides.
+Names must be distinct and nonempty, without whitespace, control characters, dots or brackets. Integer names are rejected because query merging renumbers them. Invalid names return `Error::InvalidParameterNames` during configuration. Always use a nonempty, cryptographically random key, including for per-call overrides.
 
 ## Writing custom signers
 

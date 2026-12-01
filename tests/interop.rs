@@ -31,7 +31,8 @@ struct Expected {
 fn evaluate<A: SignatureAlgorithm + Default + Clone>(case: &Case) -> Expected {
     let signer = UrlSigner::<A>::new(&case.key)
         .unwrap()
-        .with_parameter_names(&case.expires_name, &case.signature_name);
+        .with_parameter_names(&case.expires_name, &case.signature_name)
+        .unwrap();
     let now = case.now;
     let signing = signer.clone().with_clock(move || now);
     let signed = signing
@@ -227,6 +228,7 @@ fn make_case(url: String, md5: bool, names: (&str, &str), index: usize) -> Case 
         Md5UrlSigner::new(&case.key)
             .unwrap()
             .with_parameter_names(names.0, names.1)
+            .unwrap()
             .with_clock(|| 1_700_000_000)
             .sign_with_key(
                 &case.url,
@@ -238,6 +240,7 @@ fn make_case(url: String, md5: bool, names: (&str, &str), index: usize) -> Case 
         Sha256UrlSigner::new(&case.key)
             .unwrap()
             .with_parameter_names(names.0, names.1)
+            .unwrap()
             .with_clock(|| 1_700_000_000)
             .sign_with_key(
                 &case.url,

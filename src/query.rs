@@ -88,6 +88,14 @@ fn numeric_key(key: &[u8]) -> Option<i64> {
     (number.to_string() == text).then_some(number)
 }
 
+pub(crate) fn valid_parameter_name(name: &str) -> bool {
+    !name.is_empty()
+        && numeric_key(name.as_bytes()).is_none()
+        && !name
+            .chars()
+            .any(|c| c.is_whitespace() || c.is_control() || ".[]".contains(c))
+}
+
 fn encode(bytes: &[u8]) -> String {
     // PHP uses RFC 1738: unlike HTML form encoding, '*' must also be escaped.
     url::form_urlencoded::byte_serialize(bytes)

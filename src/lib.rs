@@ -18,6 +18,11 @@ pub enum Error {
     /// The default signature key must not be empty.
     #[error("The signature key must not be empty")]
     InvalidSignatureKey,
+    /// Signing parameter names must remain distinct scalars after query parsing.
+    #[error(
+        "Signing parameter names must be distinct, nonempty and not normalized by the query parser"
+    )]
+    InvalidParameterNames,
     /// An expiration is in the past or outside the signed 64-bit timestamp range.
     #[error("The expiration must not be in the past or overflow a Unix timestamp")]
     InvalidExpiration,
@@ -154,17 +159,27 @@ impl<A: SignatureAlgorithm> UrlSigner<A> {
 
     /// Uses custom expiration and signature query parameter names.
     ///
-    /// As in PHP, choose distinct plain names without spaces, dots or brackets;
-    /// PHP's query parser transforms such names and can make links unverifiable.
-    #[must_use]
+    /// Names must be distinct and nonempty, without whitespace, control characters,
+    /// dots or brackets. Integer names are rejected because query merging renumbers them.
+    ///
+    /// # Errors
+    /// Returns [`Error::InvalidParameterNames`] when names cannot survive query normalization.
     pub fn with_parameter_names(
         mut self,
         expires: impl Into<String>,
         signature: impl Into<String>,
-    ) -> Self {
-        self.expires_parameter = expires.into();
-        self.signature_parameter = signature.into();
-        self
+    ) -> Result<Self, Error> {
+        let expires = expires.into();
+        let signature = signature.into();
+        if expires == signature
+            || !query::valid_parameter_name(&expires)
+            || !query::valid_parameter_name(&signature)
+        {
+            return Err(Error::InvalidParameterNames);
+        }
+        self.expires_parameter = expires;
+        self.signature_parameter = signature;
+        Ok(self)
     }
 
     /// Uses a clock returning signed Unix seconds, for deterministic validation.
