@@ -5,25 +5,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/spatie/url-signer-rust/blob/main/LICENSE.md)
 [![Total downloads](https://img.shields.io/crates/d/spatie-url-signer.svg?style=flat-square)](https://crates.io/crates/spatie-url-signer)
 
-This package can create URLs with a limited lifetime. This is done by adding an expiration date and a signature to the URL. Links signed by [spatie/url-signer](https://github.com/spatie/url-signer) in PHP can be validated in Rust, and vice versa.
-
-## Support us
-
-[<img src="https://spatie.be/github-ad-image/url-signer-rust.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/url-signer-rust)
-
-We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
-
-We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
-
-## Installation
-
-Requires Rust 1.89 or newer.
-
-```sh
-cargo add spatie-url-signer
-```
-
-## Usage
+Create URLs with an expiration date and a signature. URLs signed by the PHP package can be validated in Rust, and vice versa.
 
 ```rust
 # fn main() -> Result<(), spatie_url_signer::Error> {
@@ -38,20 +20,23 @@ assert!(url_signer.validate(&signed_url));
 # }
 ```
 
-This will output a URL that looks like `https://myapp.com?expires=xxxx&signature=xxxx`. A URL is still valid at its exact expiration second.
+## Support us
 
-The [usage guide](https://spatie.be/docs/url-signer-rust/v1/usage) covers:
+[<img src="https://spatie.be/github-ad-image/url-signer-rust.jpg" width="419px" />](https://spatie.be/github-ad-click/url-signer-rust)
 
-- [Relative lifetimes and absolute expiration dates](https://spatie.be/docs/url-signer-rust/v1/usage#generating-urls).
-- [Validation and tamper detection](https://spatie.be/docs/url-signer-rust/v1/usage#validating-urls).
-- [Custom keys and validated parameter names](https://spatie.be/docs/url-signer-rust/v1/usage#custom-keys-and-parameter-names).
-- [Custom signature algorithms](https://spatie.be/docs/url-signer-rust/v1/usage#writing-custom-signers).
-- [URL normalization and shared links](https://spatie.be/docs/url-signer-rust/v1/usage#url-normalization-and-shared-links).
-- [Testing with a fixed clock](https://spatie.be/docs/url-signer-rust/v1/usage#testing-the-expiry-boundary).
+We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
 
-The legacy `Md5UrlSigner` is available for existing links; use `Sha256UrlSigner` for new links.
+We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
 
-See the [documentation](https://spatie.be/docs/url-signer-rust/v1/introduction) and [usage guide](https://spatie.be/docs/url-signer-rust/v1/usage), including PHP query and fragment behavior. The signer authenticates a URL's contents; it does not encrypt them or prevent reuse before expiry.
+## Documentation
+
+All documentation is available [on our documentation site](https://spatie.be/docs/url-signer-rust/v1/introduction).
+
+You can install the package with Cargo:
+
+```sh
+cargo add spatie-url-signer
+```
 
 ## Testing
 
@@ -60,21 +45,17 @@ cargo test --locked --all-targets --all-features
 cargo test --locked --doc --all-features
 ```
 
-See [all quality checks](https://github.com/spatie/url-signer-rust/blob/main/docs/testing.md). The README and Markdown guides are tested by rustdoc, including setup on hidden `# ` lines.
-
 ## Changelog
 
-See [CHANGELOG.md](https://github.com/spatie/url-signer-rust/blob/main/CHANGELOG.md).
+Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/spatie/url-signer-rust/blob/main/CONTRIBUTING.md) and the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/).
+Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
 
-Using an AI coding agent? Load Apollo's [rust-best-practices skill](https://github.com/apollographql/skills/tree/main/skills/rust-best-practices) when writing or reviewing code in this package.
+## Security vulnerabilities
 
-## Security Vulnerabilities
-
-Report vulnerabilities privately using the instructions in [SECURITY.md](https://github.com/spatie/url-signer-rust/blob/main/SECURITY.md).
+Please review [our security policy](SECURITY.md) on how to report security vulnerabilities.
 
 ## Credits
 
