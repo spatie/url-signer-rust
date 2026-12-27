@@ -339,7 +339,7 @@ checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
 
 [[package]]
 name = "spatie-url-signer"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "hmac",
  "md-5",
